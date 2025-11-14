@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Alertas de Vencimiento</title>
+</head>
+<body>
+
+<h1>Alertas de vencimiento</h1>
+
+<h2>Vencidos</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Producto</th>
+        <th>Lote</th>
+        <th>Área</th>
+        <th>Venció</th>
+    </tr>
+    {% for l in vencidos %}
+    <tr>
+        <td>{{ l.producto.codigo_normalizado }}</td>
+        <td>{{ l.lote }}</td>
+        <td>{{ l.area.nombre }}</td>
+        <td>{{ l.fecha_vencimiento }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br><br>
+
+<h2>Próximos a vencer (90 días)</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Producto</th>
+        <th>Lote</th>
+        <th>Área</th>
+        <th>Vence</th>
+    </tr>
+    {% for l in proximos %}
+    <tr>
+        <td>{{ l.producto.codigo_normalizado }}</td>
+        <td>{{ l.lote }}</td>
+        <td>{{ l.area.nombre }}</td>
+        <td>{{ l.fecha_vencimiento }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br><br>
+
+<a href="/inventario">Volver al inventario</a>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Inventario</title>
+</head>
+<body>
+
+<h1>Inventario general</h1>
+
+<h2>Agregar por escáner</h2>
+<ul>
+    {% for a in areas %}
+        <li>
+            <a href="{{ url_for('scan_area', codigo_area=a.codigo) }}">
+                Escanear en {{ a.nombre }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+<a href="/alertas">Ver alertas de vencimiento</a>
+<br><br>
+
+<form method="get" action="/inventario">
+    <label>Filtrar por área:</label>
+    <select name="area">
+        <option value="">-- Todas --</option>
+        {% for a in areas %}
+            <option value="{{ a.codigo }}"
+                {% if area_codigo_seleccionada == a.codigo %} selected {% endif %}>
+                {{ a.nombre }}
+            </option>
+        {% endfor %}
+    </select>
+    <button type="submit">Filtrar</button>
+</form>
+
+<br><br>
+
+<table border="1" cellpadding="5">
+    <tr style="background:#eee; font-weight:bold;">
+        <th>Código</th>
+        <th>Lote</th>
+        <th>Descripción</th>
+        <th>Área</th>
+        <th>Vencimiento</th>
+        <th>Estado</th>
+        <th>Registrado el</th>
+    </tr>
+
+    {% for l in lotes %}
+    <tr>
+        <td>{{ l.producto.codigo_normalizado }}</td>
+        <td>{{ l.lote }}</td>
+        <td>{{ l.producto.descripcion }}</td>
+        <td>{{ l.area.nombre }}</td>
+        <td>
+            {% if l.fecha_vencimiento %}
+                {{ l.fecha_vencimiento }}
+            {% else %}
+                ---
+            {% endif %}
+        </td>
+        <td>
+            {% if l.fecha_vencimiento %}
+                {% if l.fecha_vencimiento < hoy %}
+                    <span style="color:red;">Vencido</span>
+                {% elif l.fecha_vencimiento <= limite_alerta %}
+                    <span style="color:orange;">Próximo</span>
+                {% else %}
+                    OK
+                {% endif %}
+            {% else %}
+                Sin fecha
+            {% endif %}
+        </td>
+        <td>
+            {% if l.creado_en %}
+                {{ l.creado_en.strftime('%Y-%m-%d %H:%M') }}
+            {% else %}
+                ---
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br><br>
+
+<a href="/logout">Cerrar sesión</a>
+
+</body>
+</html>
+

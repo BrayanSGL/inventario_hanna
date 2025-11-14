@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Escaneo - {{ area.nombre }}</title>
+</head>
+
+<body onload="document.getElementById('scan_data').focus();">
+
+<h1>Escaneo – {{ area.nombre }}</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul>
+      {% for category, message in messages %}
+        <li><strong>{{ category }}:</strong> {{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<form method="post">
+    <input type="text" id="scan_data" name="scan_data"
+           style="width: 100%; font-size: 28px;">
+</form>
+
+<br>
+<a href="/inventario">Volver al inventario</a>
+
+</body>
+</html>
